@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE}}</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  <meta name="robots" content="{{ROBOTS}}">
+  <meta name="theme-color" content="#245747">
+  <link rel="canonical" href="{{CANONICAL}}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{TITLE}}">
+  <meta property="og:description" content="{{DESCRIPTION}}">
+  <meta property="og:url" content="{{CANONICAL}}">
+  <meta property="og:image" content="{{SOCIAL_IMAGE}}">
+  <meta property="og:image:alt" content="Peter Kabano">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles/styles.css">
+  <script type="application/ld+json">{{PERSON}}</script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="identity" href="#home">Peter Kabano<span>Geospatial &amp; environmental intelligence</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#current-work">Current work</a><a href="#capabilities">Capabilities</a><a href="#experience">Experience</a><a href="#profile">Profile</a><a href="#research">Evidence</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section id="home" class="hero wrap" aria-labelledby="headline">{{HOME}}</section>
+    <section id="current-work" class="section wrap" aria-labelledby="current-role-title">
+      <p class="eyebrow">Current work</p>
+      {{CURRENT}}
+    </section>
+    <section id="capabilities" class="section shaded" aria-labelledby="capabilities-title"><div class="wrap">
+      <div class="section-intro"><p class="eyebrow">Current capabilities</p><h2 id="capabilities-title">From analysis to services and delivery.</h2><p>{{CAPABILITIES_INTRO}}</p></div>
+      <div id="capability-list">{{CAPABILITIES}}</div>
+    </div></section>
+    <section id="experience" class="section wrap" aria-labelledby="experience-title">
+      <div class="section-intro"><p class="eyebrow">Selected experience</p><h2 id="experience-title">Environmental questions. Practical contributions.</h2><p>{{EXPERIENCE_INTRO}}</p></div>
+      {{LANDSCAPE}}
+      <div class="filters" role="group" aria-label="Filter previous experience by theme" hidden>{{FILTERS}}</div>
+      <p id="filter-status" class="meta" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+      <div id="projects">{{PROJECTS}}</div>
+    </section>
+    <section id="profile" class="section wrap profile" aria-labelledby="profile-title">
+      <div><p class="eyebrow">Profile and skills</p><h2 id="profile-title">A path through science, people, and delivery.</h2></div>
+      <div>{{PROFILE}}<h3>Technical foundations</h3>{{TOOLS}}</div>
+    </section>
+    <section id="research" class="section wrap" aria-labelledby="research-title">
+      <div class="section-intro"><p class="eyebrow">Evidence and resources</p><h2 id="research-title">Evidence behind the experience.</h2><p>Research, reports, teaching resources, media, and funding announcements supporting the experience described above.</p></div>
+      <nav class="evidence-navigation" aria-label="Evidence categories">{{EVIDENCE_NAV}}</nav>
+      <div id="evidence-library">{{EVIDENCE}}</div>
+    </section>
+    <section id="contact" class="section shaded" aria-labelledby="contact-title"><div class="wrap contact">
+      <p class="eyebrow">Contact</p><h2 id="contact-title">{{CONTACT_TITLE}}</h2><p>{{CONTACT_TEXT}}</p>
+      <a class="button primary" href="{{LINKEDIN}}" target="_blank" rel="noopener noreferrer">Connect on LinkedIn<span class="sr-only"> (opens a new tab)</span></a>
+    </div></section>
+  </main>
+  <footer class="wrap"><span>Peter Kabano</span><a href="#home">Back to top</a></footer>
+</body>
+</html>
