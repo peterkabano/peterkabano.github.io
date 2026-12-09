@@ -96,6 +96,22 @@ const output = path.join(root,'docs/build-review');
     assert.ok(noJS.url().endsWith('#evidence-funding'));
     results.push('With JavaScript disabled: all four experiences, full profile, and all evidence remain readable; native disclosures and category links work; inactive filters stay hidden.');
     await noJS.close();
+    const bundled=await browser.newPage({viewport:{width:1200,height:900}});
+    await bundled.route(/\.(css|js)(\?.*)?$/,route=>route.abort());
+    for (const url of [base,'file://'+path.join(root,'dist/index.html')]) {
+      await bundled.goto(url);
+      assert.equal(await bundled.locator('body').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(252, 250, 245)');
+      assert.equal(await bundled.locator('.hero').evaluate(e=>getComputedStyle(e).display),'grid');
+      assert.ok(await bundled.locator('.hero-portrait img').evaluate(e=>e.clientWidth<=320 && e.clientWidth>0));
+      await bundled.getByRole('button',{name:'Training',exact:true}).click();
+      assert.equal(await bundled.locator('#projects > article:visible').count(),1);
+      assert.equal(await bundled.locator('link[rel=icon]').getAttribute('href'),'assets/favicon.jpg');
+    }
+    const favicon=await bundled.request.get(base+'/assets/favicon.jpg');
+    assert.equal(favicon.status(),200);
+    assert.deepEqual(await favicon.body(),fs.readFileSync(path.join(root,'img/icon1.jpg')));
+    await bundled.close();
+    results.push('HTTP and direct-file previews retain their styled grid, bounded portrait, and working filters with external CSS/JS blocked; the served favicon matches the original tree image byte for byte.');
     for (const [width,name] of [[1200,'desktop'],[390,'mobile']]) {
       // Capture a fresh full-height viewport to avoid macOS Chrome tiled screenshot artifacts.
       const capture=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});

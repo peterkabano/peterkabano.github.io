@@ -10,6 +10,7 @@ Built and checked on 9 December 2026 after the content-and-wireframe review. Ope
 - Removed review labels and unfilled photography placeholders. Optional project-image fields retain a way to add the two remaining photos later.
 - Added responsive optimised photos, metadata, favicon, structured data, a useful 404 page, and redirects from the three old content pages.
 - Added a dependency-free build, isolated publish output, local preview, editing guide, and repeatable checks.
+- Restored the original tree favicon from `img/icon1.jpg` and embedded styles and enhancement JavaScript into the generated homepage to remove separate CSS/JS loading dependencies.
 
 ## Verification
 
@@ -27,6 +28,7 @@ Headless Chrome through the existing local Playwright installation passed:
 - Old research, publications, and teaching URLs reach their new sections.
 - Unknown URLs and paths to the CV, content source, feedback, brief, and wireframe return 404 from the publish-output preview.
 - With JavaScript disabled, all experience, profile text, and evidence remain available; native disclosures and category links still work, and inactive filter controls stay hidden.
+- HTTP and direct-file previews remain styled and interactive when external CSS/JS requests are blocked; the served favicon matches the original tree image exactly.
 
 Desktop and mobile captures were visually inspected. See [desktop](desktop.png), [mobile](mobile.png), and [browser check results](browser-results.json).
 
@@ -42,7 +44,7 @@ Earlier source checks remain in [the evidence audit](../portfolio-content-audit.
 
 ## Scope
 
-No commits, pushes, workflow/domain changes, or deployments were performed. The live site has not been replaced by this work. Root source files now represent the new local site; the earlier review remains in `docs/portfolio-review/` for comparison. Original root files were also copied to `/private/tmp/portfolio-before-build-20261209/` before replacement; this temporary copy is not the final deployment rollback arrangement.
+No commits, pushes, workflow/domain changes, or deployments were performed by the assistant. A fresh live HTTP fetch on 9 December showed that the new portfolio had independently been published, still referencing external CSS and the replacement SVG favicon. The local fixes described above have not been published by the assistant. Root source files represent the new local site; the earlier review remains in `docs/portfolio-review/` for comparison. Original root files were also copied to `/private/tmp/portfolio-before-build-20261209/` before replacement; this temporary copy is not the final deployment rollback arrangement.
 
 `dist/` contains only the generated site, assets, three legacy redirects, 404 page, Google verification file, and `.nojekyll`. It excludes the old CV, planning documents, source JSON, tests, and legacy map. The future public migration must use a reviewed publishing artifact rather than publishing the entire checkout.
 

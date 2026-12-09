@@ -4,6 +4,8 @@ The reviewed replacement site is now built locally. Open [index.html](index.html
 
 The site uses static HTML, CSS, and a small JavaScript enhancement for filtering and related-experience links. Content, evidence, and native expandable sections work without JavaScript. No third-party scripts, fonts, analytics, backend, or package installation are needed.
 
+The build embeds CSS and JavaScript into the generated homepage so layout and filters do not depend on separate stylesheet or script requests. Continue editing `styles/styles.css` and `app.js`, then rebuild. Photographs and the restored original tree favicon remain in `assets/` and must accompany the HTML when publishing.
+
 ## Build and preview
 
 With Node.js 18 or newer:

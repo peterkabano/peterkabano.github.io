@@ -58,11 +58,12 @@ function experience(project, current=false) {
   </article>`;
 }
 
-export function render(content, template) {
+export function render(content, template, styles, app) {
   const c = content;
   const groups = evidenceGroups(c);
   const person = {'@context':'https://schema.org','@type':'Person',name:'Peter Kabano',url:c.site.url,description:c.site.description,image:new URL(c.images.portrait.src,c.site.url).href,sameAs:[c.linkedin]};
   const tokens = {
+    STYLES: styles, APP: app,
     TITLE: esc(c.site.title), DESCRIPTION: esc(c.site.description), CANONICAL: esc(c.site.url),
     ROBOTS: c.site.indexing ? 'index, follow' : 'noindex, nofollow',
     SOCIAL_IMAGE: esc(new URL(c.images.portrait.src,c.site.url).href),

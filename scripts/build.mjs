@@ -6,7 +6,9 @@ import {render, esc} from './render.mjs';
 const root = fileURLToPath(new URL('../',import.meta.url));
 const c = JSON.parse(await readFile(resolve(root,'content/portfolio.json'),'utf8'));
 const template = await readFile(resolve(root,'src/index.template.html'),'utf8');
-const html = render(c,template);
+const styles = await readFile(resolve(root,'styles/styles.css'),'utf8');
+const app = await readFile(resolve(root,'app.js'),'utf8');
+const html = render(c,template,styles,app);
 
 const legacy = {'research.html':['experience','Research and experience'], 'publications.html':['research','Evidence and resources'], 'other.html':['training','Geospatial training']};
 const outputs = new Map([['index.html',html]]);
@@ -16,14 +18,14 @@ for (const [file,[id,label]] of Object.entries(legacy)) {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(label)} | Peter Kabano</title><meta name="robots" content="noindex, follow">
 <meta http-equiv="refresh" content="0; url=${target}"><link rel="canonical" href="${esc(c.site.url)}#${id}">
-<link rel="stylesheet" href="styles/styles.css"></head><body><main class="section wrap"><h1>${esc(label)}</h1><p>This content is now part of my portfolio.</p><a class="button primary" href="${target}">Continue to ${esc(label.toLowerCase())}</a></main></body></html>\n`);
+<link rel="icon" href="assets/favicon.jpg" type="image/jpeg"><style>${styles}</style></head><body><main class="section wrap"><h1>${esc(label)}</h1><p>This content is now part of my portfolio.</p><a class="button primary" href="${target}">Continue to ${esc(label.toLowerCase())}</a></main></body></html>\n`);
 }
 outputs.set('404.html',`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page not found | Peter Kabano</title><meta name="robots" content="noindex, follow"><link rel="stylesheet" href="/styles/styles.css"></head>
+<title>Page not found | Peter Kabano</title><meta name="robots" content="noindex, follow"><link rel="icon" href="/assets/favicon.jpg" type="image/jpeg"><style>${styles}</style></head>
 <body><main class="section wrap"><p class="eyebrow">Peter Kabano</p><h1>Page not found.</h1><p>The page may have moved. You can find my experience, evidence, and contact details in the portfolio.</p><a class="button primary" href="/">Go to the portfolio</a></main></body></html>\n`);
 
-const assets = new Set(['assets/favicon.svg']);
+const assets = new Set(['assets/favicon.jpg']);
 for (const image of [...Object.values(c.images), ...c.projects.map(p=>p.image).filter(Boolean)]) {
   assets.add(image.src);
   if (image.srcset) image.srcset.split(',').forEach(entry => assets.add(entry.trim().split(/\s+/)[0]));
